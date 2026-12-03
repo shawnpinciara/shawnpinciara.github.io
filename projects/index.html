@@ -1,346 +1,645 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>Shawn Pinciara</title>
+    <title>Shawn Pinciara — Projects</title>
     <meta charset="utf-8">
-    
-    <link rel="stylesheet"
-          href="https://fonts.googleapis.com/css?family=Montserrat">
-    <meta name="viewport" 
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <link rel="stylesheet" href="../style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@48,400,0,0" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <script>
-        tailwind.config = {
-        theme: {
-            extend: {
-            colors: {
-                clifford: '#da373d',
-                sp_darkb_lue: '#154c79',
-                sp_mid_dark_blue: '#1b66a3',
-                sp_light_blue: '#5199d4'
-            }
-            }
-        }
-        }
-    </script>
-    <link rel="stylesheet" href="../../style.css">
+    <script>document.documentElement.classList.add('js');</script>
     <style>
-        .tab {
-            display: flex;
-            flex-direction: column-reverse;
-            margin-top: 2.5rem;
-        }
-        .tab-text {
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-            text-wrap: wrap;
-            padding-left: 0;
-            padding-top: 1rem;
-        }
-        .tab-desc {
-            overflow-wrap: break-word;
-            height: auto;
-        }
-        .photo-gallery {
-            flex-grow: 1;
-            height: 15rem;
-            position: relative;
-            z-index: 0;
-            margin: 2rem 0.75rem 2rem 0.5rem;
-            cursor: pointer;
-        }
-        .photo {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 0.375rem;
-            position: absolute;
-            background-color: #fffbeb;
-        }
-        .photo:active { position: relative; }
-        .photo-1 {
-            z-index: 22;
-            transform: rotate(12deg);
-            margin-left: 0.75rem;
-            margin-bottom: 0.75rem;
-            transition-duration: 400ms;
-            transition-timing-function: ease-in-out;
-        }
-        .photo-1:active { margin-top: -10rem; }
-        .photo-2 {
-            z-index: 19;
-            transform: rotate(6deg);
-            margin-left: 0.5rem;
-            margin-bottom: 0.5rem;
-            transition-duration: 400ms;
-            transition-timing-function: ease-in-out;
-        }
-        .photo-2:active { margin-top: -5rem; }
-        .photo-3 {
-            z-index: 17;
-            transform: rotate(0deg);
-            margin-left: 0;
-            margin-bottom: 0.25rem;
-            transition-duration: 400ms;
-            transition-timing-function: ease-in-out;
-        }
-        .photo-3:active { margin-top: -2.5rem; }
-        .photo-4 {
-            z-index: 10;
-            transform: rotate(-6deg);
-            margin-left: -0.5rem;
+      :root {
+        --ease-out: cubic-bezier(.16, 1, .3, 1);
+      }
+
+      /* native smooth scrolling would fight the Lenis lerp loop */
+      html { scrollbar-width: none; -ms-overflow-style: none; scroll-behavior: auto; }
+      html::-webkit-scrollbar { display: none; }
+
+      body {
+        margin: 0;
+        height: auto;
+        min-height: 100%;
+        overflow-x: clip;
+        /* transparent so the fixed page gradient below is visible */
+        background-color: transparent;
+        color: #fffbf5;
+      }
+
+      /* one gradient for the whole page, fixed in place while scrolling */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background-image: linear-gradient(165deg, #0e3a5f 0%, #154c79 45%, #1b66a3 100%);
+      }
+
+      * { box-sizing: border-box; }
+
+      /* ---------- scroll progress ---------- */
+      .scroll-progress {
+        position: fixed;
+        top: 0; left: 0; right: 0;
+        height: 2px;
+        z-index: 120;
+        background: linear-gradient(90deg, #8fd0ff, #ffffff);
+        transform: scaleX(0);
+        transform-origin: 0 50%;
+        pointer-events: none;
+      }
+
+      /* ---------- hero ---------- */
+      .hero {
+        position: relative;
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 7rem clamp(1.25rem, 5vw, 4rem) 8.5rem;
+        overflow: hidden;
+      }
+
+      .hero__intro {
+        position: relative;
+        z-index: 2;
+        max-width: 54rem;
+        text-align: center;
+        opacity: 0;
+        transform: translateY(1.6rem);
+        animation: heroIn 1.2s var(--ease-out) .1s forwards;
+      }
+
+      @keyframes heroIn {
+        to { opacity: 1; transform: none; }
+      }
+
+      .hero__title {
+        margin: 0;
+        font-family: "Montserrat", sans-serif;
+        font-size: clamp(2.6rem, 8vw, 5.5rem);
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -.035em;
+      }
+
+      .hero__lead {
+        margin: 1.8rem auto 0;
+        max-width: 44rem;
+        font-size: clamp(.98rem, 1.6vw, 1.12rem);
+        line-height: 1.75;
+        color: #d9e9f7;
+      }
+
+      .scroll-hint {
+        position: absolute;
+        left: 0; right: 0; bottom: 2rem;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        pointer-events: none;
+      }
+
+      .scroll-hint p {
+        margin: 0 0 .5rem;
+        font-size: .78rem;
+        letter-spacing: .03em;
+        opacity: .7;
+      }
+
+      @keyframes bounce-arrow {
+        0%, 100% { transform: translateY(0); opacity: .75; }
+        50%      { transform: translateY(9px); opacity: .35; }
+      }
+      .bounce-arrow { animation: bounce-arrow 1.6s ease-in-out infinite; }
+
+      /* ---------- project sections ---------- */
+      .project {
+        position: relative;
+        display: flex;
+        align-items: center;
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding: clamp(4.5rem, 9vw, 8rem) clamp(1.25rem, 5vw, 5rem);
+        overflow: hidden;
+      }
+
+      .project--dark {
+        color: #fffbf5;
+      }
+
+      .project--light {
+        background-image: linear-gradient(160deg, #f3f9fe 0%, #dfeefb 55%, #d2e6fa 100%);
+        color: #154c79;
+      }
+
+      .project__inner {
+        position: relative;
+        width: 100%;
+        max-width: 80rem;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+        gap: clamp(2rem, 5vw, 5rem);
+        align-items: center;
+      }
+
+      .project__text {
+        order: 1;
+        max-width: 34rem;
+        transform: translateY(calc(var(--ty, 0) * 1px));
+      }
+
+      .project__media {
+        order: 2;
+        min-width: 0;
+      }
+
+      .project--flip .project__media { order: 1; }
+      .project--flip .project__text  { order: 2; }
+
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: .85rem;
+        margin: 0 0 1.1rem;
+        font-family: "Montserrat", sans-serif;
+        font-size: .7rem;
+        font-weight: 600;
+        letter-spacing: .3em;
+        text-transform: uppercase;
+        opacity: .7;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 2rem;
+        height: 1px;
+        background-color: currentColor;
+        opacity: .6;
+      }
+
+      .project__title {
+        margin: .4rem 0 0;
+        font-family: "Montserrat", sans-serif;
+        font-size: clamp(2.15rem, 5.4vw, 3.9rem);
+        font-weight: 800;
+        line-height: 1.02;
+        letter-spacing: -.03em;
+      }
+
+      .project__title .w {
+        display: inline-block;
+        overflow: hidden;
+        padding-bottom: .08em;
+      }
+
+      .project__title .w > span {
+        display: inline-block;
+        transition: transform 1.05s var(--ease-out) .05s;
+      }
+
+      .js .project__title .w > span { transform: translateY(112%); }
+      .js .project.is-in .project__title .w > span { transform: none; }
+
+      .project__desc {
+        margin: 1.35rem 0 0;
+        font-family: "Montserrat", sans-serif;
+        font-size: clamp(.95rem, 1.35vw, 1.06rem);
+        line-height: 1.75;
+        max-width: 34rem;
+      }
+
+      .project--dark .project__desc { color: #d9e9f7; }
+      .project--light .project__desc { color: #1b66a3; }
+
+      .project__link {
+        display: inline-flex;
+        align-items: center;
+        margin-top: 1.6rem;
+        padding-bottom: .18rem;
+        font-family: "Montserrat", sans-serif;
+        font-size: .92rem;
+        font-weight: 600;
+        letter-spacing: .04em;
+        text-decoration: none;
+        border-bottom: 1px solid currentColor;
+        transition: opacity .3s ease;
+      }
+
+      .project__link:hover { opacity: .65; }
+      .project--dark .project__title { color: #fffbf5; }
+      .project--light .project__link { color: #154c79; }
+      .project--light .project__title { color: #154c79; }
+      .project--light .eyebrow { color: #1b66a3; }
+
+      /* reveal */
+      .js .reveal {
+        opacity: 0;
+        transform: translateY(1.5rem);
+        transition: opacity .9s var(--ease-out) var(--d, 0s), transform .9s var(--ease-out) var(--d, 0s);
+      }
+      .js .project.is-in .reveal { opacity: 1; transform: none; }
+      .js .project.is-in .eyebrow.reveal { opacity: .7; }
+
+      /* ---------- photo cluster ---------- */
+      .cluster {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 5 / 4;
+        --rot-scale: 1;
+        --par: 1;
+      }
+
+      .cluster__item {
+        position: absolute;
+        left: calc(var(--x, 0) * 1%);
+        top: calc(var(--y, 0) * 1%);
+        width: calc(var(--w, 45) * 1%);
+        z-index: var(--z, 2);
+        transform:
+          translate3d(calc(var(--dx, 0) * 1px * var(--par)), calc(var(--dy, 0) * 1px * var(--par)), 0)
+          rotate(calc((var(--r, 0deg) + var(--rs, 0) * 1deg) * var(--rot-scale)));
+        will-change: transform, translate, rotate;
+        animation: clusterWave var(--wave-dur, 11s) ease-in-out var(--wave-delay, 0s) infinite;
+      }
+
+      /* organic back-and-forth float, layered on top of the scroll parallax */
+      @keyframes clusterWave {
+        0%   { translate: 0 0; rotate: calc(var(--wave-r, .8deg) * -.5); }
+        25%  { translate: calc(var(--wave-x, 4px) * -1) calc(var(--wave-y, 6px) * .5); rotate: calc(var(--wave-r, .8deg) * .5); }
+        50%  { translate: 0 var(--wave-y, 6px); rotate: var(--wave-r, .8deg); }
+        75%  { translate: var(--wave-x, 4px) calc(var(--wave-y, 6px) * -.4); rotate: calc(var(--wave-r, .8deg) * -.3); }
+        100% { translate: 0 0; rotate: calc(var(--wave-r, .8deg) * -.5); }
+      }
+
+      .cluster__item:nth-child(1) { --wave-dur: 9.5s;  --wave-delay: -.3s;  --wave-x: 5px;  --wave-y: 8px;  --wave-r: .8deg; }
+      .cluster__item:nth-child(2) { --wave-dur: 11.5s; --wave-delay: -2.4s; --wave-x: -4px; --wave-y: 6px;  --wave-r: -1deg; }
+      .cluster__item:nth-child(3) { --wave-dur: 13s;   --wave-delay: -5.1s; --wave-x: 4px;  --wave-y: -7px; --wave-r: .6deg; }
+      .cluster__item:nth-child(4) { --wave-dur: 10.5s; --wave-delay: -7.3s; --wave-x: -5px; --wave-y: 5px;  --wave-r: -.7deg; }
+
+      .photo {
+        position: relative;
+        margin: 0;
+        overflow: hidden;
+        border-radius: .45rem;
+        box-shadow:
+          0 30px 60px -28px rgba(3, 20, 34, .65),
+          0 10px 24px -16px rgba(3, 20, 34, .5);
+      }
+
+      .photo img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: var(--ar, 4 / 3);
+        object-fit: cover;
+        background-color: #dbe9f5;
+      }
+
+      .js .photo {
+        opacity: 0;
+        transform: translateY(3.2rem) rotate(calc(var(--r, 0deg) * -.5)) scale(.92);
+        transition:
+          opacity .95s var(--ease-out) calc(var(--i, 0) * 90ms),
+          transform 1.15s var(--ease-out) calc(var(--i, 0) * 90ms);
+      }
+
+      .js .project.is-in .photo {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* ---------- responsive ---------- */
+      @media (max-width: 900px) {
+        .project {
+          min-height: auto;
+          padding: 4.75rem 1.25rem;
         }
 
-        @media (min-width: 640px) {
-            .photo-gallery { margin: 2rem; }
+        .project__inner {
+          grid-template-columns: 1fr;
+          gap: 2.4rem;
         }
-        @media (min-width: 768px) {
-            .tab-text { margin-top: 4rem; }
-            .tab-right .tab-text { padding-left: 2.5rem; }
-            .tab-desc { padding-right: 2.5rem; }
+
+        .project__text,
+        .project--flip .project__text { order: 1; max-width: none; }
+
+        .project__media,
+        .project--flip .project__media { order: 2; }
+
+        .cluster {
+          aspect-ratio: auto;
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          column-gap: 0;
+          row-gap: .6rem;
+          --rot-scale: .6;
+          --par: .55;
+          padding: .35rem 0 .8rem;
         }
-        @media (min-width: 1024px) {
-            .tab-left { flex-direction: row; }
-            .tab-right { flex-direction: row-reverse; }
-            .tab-text { padding-top: 0; width: 66.666667%; }
-            .photo-gallery { height: 24rem; width: 50%; }
+
+        .cluster__item {
+          position: relative;
+          left: auto;
+          top: auto;
+          width: 56%;
+          margin-left: -3.2%;
+          margin-right: -3.2%;
+          transform:
+            translate3d(calc(var(--dx, 0) * 1px * var(--par)), calc(var(--dy, 0) * 1px * var(--par)), 0)
+            rotate(calc((var(--r, 0deg) + var(--rs, 0) * 1deg) * var(--rot-scale)));
         }
+
+        .cluster--solo .cluster__item { width: 92%; margin-left: 0; margin-right: 0; }
+
+        .cluster__item:nth-child(2) { margin-top: -2rem; }
+        .cluster__item:nth-child(3) { margin-top: -1rem; }
+        .cluster__item:nth-child(4) { margin-top: -2.4rem; }
+      }
+
+      @media (max-width: 520px) {
+        .cluster { row-gap: .5rem; }
+        .cluster__item { width: 58%; margin-left: -4%; margin-right: -4%; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .hero__intro { opacity: 1; transform: none; animation: none; }
+        .bounce-arrow { animation: none; }
+        .js .photo,
+        .js .reveal,
+        .js .project__title .w > span {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+        .project__text { transform: none; }
+        .cluster__item { animation: none; }
+      }
     </style>
-  <body class="" onload="onLoadFunc()" onclick="bodyClick()">
-    <!-- MENU -->
-    <!-- <div class="menu_container">
-        <div class="menu">
-            <div class="menu_item home_menu_item">
-                 <a href="#home_screen"><img class="points_home" src="./src/points_home.png"> 
-                </a>
-            </div>  
-             <div class="menu_item"><a class="a_menu" href="https://shawnpinciara.github.io/">Home</a></div> 
-            <div class="menu_item"><a class="a_menu" href="projects/index.html">Projects</a></div>
-            <div class="menu_item"><a class="a_menu" href="#donate">Contacts</a></div> 
-             <div class="menu_item"><a class="a_menu" href="#display" class="menu_hamburger"><img class="hamburger_icon" src="./src/menu.svg"></a></div>
+  </head>
+  <body>
+
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <!-- ===== INTRO ===== -->
+    <header class="hero">
+      <div class="hero__intro">
+        <h1 class="hero__title">Projects</h1>
+        <p class="hero__lead">Getting involved in projects and almost never finishing them is becoming a peculiar habit of mine,
+          so here's a non-comprehensive list which I’ll try to update regularly:</p>
+      </div>
+
+      <div class="scroll-hint">
+        <p>Scroll to look at the projects</p>
+        <div class="bounce-arrow">
+          <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24"
+               fill="none" stroke="white" stroke-width="2.2"
+               stroke-linecap="round" stroke-linejoin="round" opacity="0.7">
+            <line x1="12" y1="4" x2="12" y2="20"/>
+            <polyline points="18 14 12 20 6 14"/>
+          </svg>
         </div>
-    </div> -->
-    <!-- MENU END -->
+      </div>
+    </header>
 
-    <!-- FIRST TIME ALERT -->
-    <div class="fixed w-full h-full bg-cyan-900 bg-opacity-80 z-50 flex flex-col items-center justify-center overflow-hidden" id="first_time_popup">
-        <div class="w-11/12 md:w-1/2 h-auto bg-cyan-700 rounded-md flex flex-col p-4 pt-12">
-            <div class="w-full h-auto flex flex-row">
-                <div class="w-1/2 h-full flex items-center justify-center">
-                    <p class=" text-zinc-200 text-xl"> Click on the photos to scroll through them, as if you were flipping through a photo-book.</p>
-                </div>
-                <div class="w-1/2 h-full flex items-center justify-center">
-                    <div class="w-40 h-40 bg-cyan-400 rounded-lg"></div>
-                    <div class="w-20 h-20 -ml-40 -mt-40 absolute bg-transparent border-cyan-900 border-2 rounded-full"></div>
-                </div>
+    <main>
+
+      <!-- ===== TOTEM — blue ===== -->
+      <section class="project project--dark" id="totem">
+        <div class="project__inner">
+          <div class="project__text">
+            <p class="eyebrow reveal">01 — Sound machine</p>
+            <h2 class="project__title"><span class="w"><span>TOTEM</span></span></h2>
+            <p class="project__desc reveal" style="--d:.18s">The Totem is a musical box prototyped for musicians who wants to embed a musical idea into a device. A nice ancient artifact for a Raspberry Pi running Pure Data live, fully packed with sensors to percieve the world and ligths to give feedbacks.</p>
+          </div>
+          <div class="project__media">
+            <div class="cluster cluster--solo">
+              <div class="cluster__item" data-depth="0.16" style="--x:8;--y:6;--w:88;--r:-2.4deg;--i:0;--z:2">
+                <figure class="photo">
+                  <img src="./src/totem.webp" alt="TOTEM musical box prototype" loading="eager">
+                </figure>
+              </div>
             </div>
-            <div class="w-full h-auto mt-4 text-center text-sm font-thin">
-                <p>Click anywhere to exit.</p>
-            </div>
-            
+          </div>
         </div>
-        
-    </div>
+      </section>
 
-    <!-- <iframe src="./photo_corner_popu.html" frameborder="0" style="width: 100%;height: 100%;"></iframe> -->
-
-
-    
-    <div class="flex flex-col lg:px-20 px-8 w-full">
-        <div class="mt-10"><h1 class="h1_title">Projects</h1></div>
-        <div class="mt-5 "><p>Getting involved in projects and almost never finishing them is becoming a peculiar habit of mine, 
-            so here's a non-comprehensive list which I’ll try to update regularly:</p></div>
-        <!-- TOTEM TAB -->
-        <div class="tab tab-left" id="dewi">
-            <div class="tab-text">
-                <h1 class="h1_title">TOTEM:</h1>
-                <p class="tab-desc">The Totem is a musical box prototyped for musicians who wants to embed a musical idea
-                    into a device. A nice ancient artifact for a Raspberry Pi running Pure Data live, fully packed with 
-                    sensors to percieve the world and ligths to give feedbacks.
-                </p>
-                <!-- <a class="a pl-0" href="../dewi/">Go to the project page →</a> -->
+      <!-- ===== DEWI — light ===== -->
+      <section class="project project--light project--flip" id="dewi">
+        <div class="project__inner">
+          <div class="project__text">
+            <p class="eyebrow reveal">02 — Instrument</p>
+            <h2 class="project__title"><span class="w"><span>DEWI</span></span></h2>
+            <p class="project__desc reveal" style="--d:.18s">Wind instruments are physically limited of having the holes in strict positions to achieve the sound of the instrument. This limitation was not overcome with electronic wind instruments, as the current standard in the market is still to replicate the acoustic ones.
+              That's why the DEWI was born, to experiment both finger positioning and finger mapping for the notes, efficiently decreasing the number of buttons needed (the instrument could work just with 7 buttons for 4 octaves without the 4 buttons to change key).</p>
+            <a class="project__link reveal" style="--d:.3s" href="../dewi/">Go to the project page →</a>
+          </div>
+          <div class="project__media">
+            <div class="cluster">
+              <div class="cluster__item" data-depth="0.30" style="--x:2;--y:10;--w:52;--r:-7deg;--i:0;--z:2">
+                <figure class="photo"><img src="./src/dewi_1.png" alt="DEWI instrument" loading="lazy"></figure>
+              </div>
+              <div class="cluster__item" data-depth="0.52" style="--x:41;--y:2;--w:50;--r:4.5deg;--i:1;--z:4">
+                <figure class="photo"><img src="./src/dewi_2.png" alt="DEWI prototype close-up" loading="lazy"></figure>
+              </div>
+              <div class="cluster__item" data-depth="0.20" style="--x:47;--y:42;--w:49;--r:-3deg;--i:2;--z:3">
+                <figure class="photo"><img src="./src/dewi_4.png" alt="DEWI finger mapping" loading="lazy"></figure>
+              </div>
+              <div class="cluster__item" data-depth="0.38" style="--x:8;--y:48;--w:47;--r:6deg;--i:3;--z:5">
+                <figure class="photo"><img src="./src/dewi5.webp" alt="DEWI in use" loading="lazy"></figure>
+              </div>
             </div>
-            <div class="photo-gallery">
-                <img class="photo photo-1" src="./src/totem.webp" alt="">
-            </div>
+          </div>
         </div>
-        
-            <!-- DEWI TAB -->
-        <div class="tab tab-left" id="dewi">
-            <div class="tab-text">
-                <h1 class="h1_title">DEWI:</h1>
-                <p class="tab-desc">Wind instruments are physically limited of having the holes in strict positions to achieve the sound of the instrument. This limitation was not overcome with electronic wind instruments, as the current standard in the market is still to replicate the acoustic ones.
-                    That's why the DEWI was born, to experiment both finger positioning and finger mapping for the notes, efficiently decreasing the number of buttons needed (the instrument could work just with 7 buttons for 4 octaves without the 4 buttons to change key).
-                </p>
-                <a class="a pl-0" href="../dewi/">Go to the project page →</a>
+      </section>
+
+      <!-- ===== REDNEKO — blue ===== -->
+      <section class="project project--dark" id="redneko">
+        <div class="project__inner">
+          <div class="project__text">
+            <p class="eyebrow reveal">03 — Synthesizer</p>
+            <h2 class="project__title"><span class="w"><span>REDNEKO</span></span></h2>
+            <p class="project__desc reveal" style="--d:.18s">A mini synthetizer, especially made low power, low cost, built to play 7th chords inversions with interchangable waveforms. Usable just with the joystick, you can literally strike chords with different velocities.</p>
+            <a class="project__link reveal" style="--d:.3s" href="../redneko/">Go to the project page →</a>
+          </div>
+          <div class="project__media">
+            <div class="cluster">
+              <div class="cluster__item" data-depth="0.34" style="--x:0;--y:2;--w:58;--r:-6deg;--i:0;--z:3">
+                <figure class="photo"><img src="./src/redneko_1.jpg" alt="REDNEKO synthesizer" loading="lazy"></figure>
+              </div>
+              <div class="cluster__item" data-depth="0.18" style="--x:38;--y:36;--w:51;--r:5deg;--i:1;--z:4">
+                <figure class="photo"><img src="./src/redneko_2.jpg" alt="REDNEKO circuit board" loading="lazy"></figure>
+              </div>
+              <div class="cluster__item" data-depth="0.50" style="--x:12;--y:55;--w:47;--r:-2.5deg;--i:2;--z:5">
+                <figure class="photo"><img src="./src/redneko_3.jpg" alt="REDNEKO detail" loading="lazy"></figure>
+              </div>
             </div>
-            <div class="photo-gallery">
-                <img class="photo photo-1" src="./src/dewi_1.png" alt="">
-                <img class="photo photo-2" src="./src/dewi_2.png" alt="">
-                <img class="photo photo-3" src="./src/dewi_4.png" alt="">
-                <img class="photo photo-4" src="./src/dewi5.webp" alt="">
-            </div>
+          </div>
         </div>
+      </section>
 
-        <!-- REDNEKO TAB -->
-        <div class="tab tab-right" id="redneko">
-            <div class="tab-text">
-                <h1 class="h1_title">REDNEKO:</h1>
-                <p class="tab-desc">
-                    A mini synthetizer, especially made low power, low cost, built to play 7th chords inversions with interchangable waveforms. Usable just with the joystick, you can literally strike chords with different velocities.
-                </p>
-                <a class="a" href="../redneko/">Go to the project page →</a>
+      <!-- ===== POINTS — light ===== -->
+      <section class="project project--light project--flip" id="points">
+        <div class="project__inner">
+          <div class="project__text">
+            <p class="eyebrow reveal">04 — Rehabilitation</p>
+            <h2 class="project__title"><span class="w"><span>POINTS</span></span></h2>
+            <p class="project__desc reveal" style="--d:.18s">Points CS is a project that aims to empower occupational therapists and their patients by giving them tools to teach and learn coordination in a fun, affordable, and effective way.</p>
+            <a class="project__link reveal" style="--d:.3s" href="https://pointscs.github.io/" target="_blank" rel="noopener">Go to the website →</a>
+          </div>
+          <div class="project__media">
+            <div class="cluster">
+              <div class="cluster__item" data-depth="0.28" style="--x:3;--y:5;--w:55;--r:4deg;--i:0;--z:3">
+                <figure class="photo"><img src="./src/points.jpg" alt="POINTS CS" loading="lazy"></figure>
+              </div>
+              <div class="cluster__item" data-depth="0.16" style="--x:41;--y:24;--w:52;--r:-5.5deg;--i:1;--z:4">
+                <figure class="photo"><img src="./src/points1.jpg" alt="POINTS CS device" loading="lazy"></figure>
+              </div>
+              <div class="cluster__item" data-depth="0.44" style="--x:10;--y:47;--w:49;--r:7deg;--i:2;--z:5">
+                <figure class="photo"><img src="./src/points2.jpg" alt="POINTS CS session" loading="lazy"></figure>
+              </div>
             </div>
-            <div class="photo-gallery">
-                <img class="photo photo-2" src="./src/redneko_3.jpg" alt="">
-                <img class="photo photo-3" src="./src/redneko_2.jpg" alt="">
-                <img class="photo photo-4" src="./src/redneko_1.jpg" alt="">
-            </div>
+          </div>
         </div>
+      </section>
 
-        <!-- POINTS TAB -->
-        <div class="tab tab-left" id="points">
-            <div class="tab-text">
-                <h1 class="h1_title">POINTS:</h1>
-                <p class="tab-desc">
-                    Points CS is a project that aims to empower
-                    occupational therapists and their patients by giving them tools to teach and learn coordination in a fun, affordable, and effective way.
-                </p>
-                <a class="a" href="https://pointscs.github.io/">Go to the website →</a>
+      <!-- ===== JUGGLING — blue ===== -->
+      <section class="project project--dark" id="juggling">
+        <div class="project__inner">
+          <div class="project__text">
+            <p class="eyebrow reveal">05 — Videography</p>
+            <h2 class="project__title"><span class="w"><span>Juggling Videography</span></span></h2>
+            <p class="project__desc reveal" style="--d:.18s">I've created and directed some juggling shorts during the years, both mine and for other people.</p>
+            <a class="project__link reveal" style="--d:.3s" href="../juggling_videos">Go to the page →</a>
+          </div>
+          <div class="project__media">
+            <div class="cluster">
+              <div class="cluster__item" data-depth="0.30" style="--x:1;--y:4;--w:57;--r:-4deg;--i:0;--z:3">
+                <figure class="photo"><img src="./src/juggling_videos.png" alt="Juggling videography" loading="lazy"></figure>
+              </div>
+              <div class="cluster__item" data-depth="0.18" style="--x:39;--y:33;--w:51;--r:5deg;--i:1;--z:4">
+                <figure class="photo"><img src="./src/juggling_videos_2.webp" alt="Juggling short still" loading="lazy"></figure>
+              </div>
+              <div class="cluster__item" data-depth="0.46" style="--x:9;--y:51;--w:48;--r:-2deg;--i:2;--z:5">
+                <figure class="photo"><img src="./src/juggling_videos_1.webp" alt="Juggling short still" loading="lazy"></figure>
+              </div>
             </div>
-            <div class="photo-gallery">
-                <img class="photo photo-2" src="./src/points2.jpg" alt="">
-                <img class="photo photo-3" src="./src/points1.jpg" alt="">
-                <img class="photo photo-4" src="./src/points.jpg" alt="">
-            </div>
+          </div>
         </div>
+      </section>
 
-        <!-- JUGGLING TAB -->
-        <div class="tab tab-right" id="juggling">
-            <div class="tab-text">
-                <h1 class="h1_title">Juggling Videography::</h1>
-                <p class="tab-desc">
-                    I've created and directed some juggling shorts during the years, both mine and for other people.
-                </p>
-                <a class="a" href="../juggling_videos">Go to the page →</a>
-            </div>
-            <div class="photo-gallery">
-                <img class="photo photo-1" src="./src/juggling_videos.png" alt="">
-                <img class="photo photo-3" src="./src/juggling_videos_2.webp" alt="">
-                <img class="photo photo-4" src="./src/juggling_videos_1.webp" alt="">
-            </div>
-        </div>
+    </main>
 
-        <!-- WAVEEDITONLINE TAB -->
-        <div class="tab tab-left" id="waveeditonline">
-            <div class="tab-text">
-                <h1 class="h1_title">WaveEdit Online (archivio):</h1>
-                <p class="tab-desc">
-                    Copia d'archivio di waveeditonline.com, la libreria di wavetable gratuite per
-                    WaveEdit / Synthesis Technology E370 ed E352 (CC0 1.0 Public Domain).
-                    Il sito originale non è più online: qui sono preservate le 24 pagine con i 695 banchi,
-                    ricostruite tramite Wayback Machine.
-                </p>
-                <a class="a" href="../waveeditonline/">Vai all'archivio →</a>
-            </div>
-        </div>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js" defer></script>
+    <script>
+      (function () {
+        'use strict';
 
-        <!-- spacer -->
-        <div class="pt-16"></div>
+        var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+        function init() {
+          var sections = Array.prototype.slice.call(document.querySelectorAll('.project'));
+          var bar = document.querySelector('.scroll-progress');
+          var groups = [];
+          var pending = false;
 
-    </div>
-            
-         
-    
+          sections.forEach(function (section) {
+            var items = Array.prototype.slice.call(section.querySelectorAll('.cluster__item')).map(function (el) {
+              var depth = parseFloat(el.getAttribute('data-depth'));
+              return { el: el, depth: isNaN(depth) ? 0.3 : depth };
+            });
+            groups.push({
+              section: section,
+              items: items,
+              text: section.querySelector('.project__text')
+            });
+          });
 
-    
-</body>
-    
-    
-  
-<script>
+          function update() {
+            pending = false;
 
-function onLoadFunc() {
+            var vh = window.innerHeight;
+            var doc = document.documentElement;
+            var max = doc.scrollHeight - vh;
+            var y = window.pageYOffset || doc.scrollTop || 0;
 
-    // if (getCookie("spwebsite_first_time")=="") { //first time
-    //     alert(getCookie("spwebsite_first_time"));
-    //     setCookie("spwebsite_first_time","si",30);
-    // } else {
+            if (bar) {
+              bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, Math.max(0, y / max)) : 0) + ')';
+            }
 
-    // }
- 
-}
+            if (reduceMotion) return;
 
-function bodyClick() {
-    document.getElementById("first_time_popup").style.visibility = "hidden";
-}
+            groups.forEach(function (group) {
+              var rect = group.section.getBoundingClientRect();
+              if (rect.top > vh + 300 || rect.bottom < -300) return;
+              // safety net for instant jumps: anything on screen always reveals
+              if (rect.top < vh && rect.bottom > 0) group.section.classList.add('is-in');
 
+              // -1 when the section sits below the fold, 1 when it has left the top
+              var p = (rect.top + rect.height / 2 - vh / 2) / vh;
+              p = Math.max(-1.6, Math.min(1.6, p));
 
-function setCookie(cname,cvalue,exdays) {
-  const d = new Date();
-  d.setTime(d.getTime() + (exdays*24*60*60*1000));
-  let expires = "expires=" + d.toUTCString();
-  document.cookie = cname + "=" + cvalue + ";" + expires + ";path=/";
-}
+              group.items.forEach(function (item) {
+                item.el.style.setProperty('--dy', (p * item.depth * 90).toFixed(2));
+                item.el.style.setProperty('--dx', (p * item.depth * 22).toFixed(2));
+                item.el.style.setProperty('--rs', (p * item.depth * 3).toFixed(2));
+              });
 
-function getCookie(cname) {
-  let name = cname + "=";
-  let decodedCookie = decodeURIComponent(document.cookie);
-  let ca = decodedCookie.split(';');
-  for(let i = 0; i < ca.length; i++) {
-    let c = ca[i];
-    while (c.charAt(0) == ' ') {
-      c = c.substring(1);
-    }
-    if (c.indexOf(name) == 0) {
-      return c.substring(name.length, c.length);
-    }
-  }
-  return "";
-}
+              if (group.text) {
+                group.text.style.setProperty('--ty', (-p * 26).toFixed(2));
+              }
+            });
+          }
 
-function checkCookie(cname) {
-  let user = getCookie(cname);
-  if (user != "") {
-    return false;
-  } else {
-     return true;
-  }
-}
+          function requestUpdate() {
+            if (pending) return;
+            pending = true;
+            window.requestAnimationFrame(update);
+          }
 
-// Cycle photos: rotate src attributes
-function cycleGallery(gallery) {
-    var imgs = Array.from(gallery.querySelectorAll('img'));
-    if (imgs.length < 2) return;
-    var srcs = imgs.map(function(img) { return img.src; });
-    srcs.push(srcs.shift());
-    imgs.forEach(function(img, i) { img.src = srcs[i]; });
-}
+          if (!reduceMotion && typeof window.Lenis === 'function') {
+            var lenis = new window.Lenis({ lerp: 0.09, wheelMultiplier: 0.95, smoothWheel: true });
+            var raf = function (time) {
+              lenis.raf(time);
+              window.requestAnimationFrame(raf);
+            };
+            window.requestAnimationFrame(raf);
+          }
 
-// Click-to-cycle + auto-cycle with random independent timers
-document.querySelectorAll('.photo-gallery').forEach(function(gallery) {
-    gallery.addEventListener('click', function(e) {
-        cycleGallery(this);
-    });
+          window.addEventListener('scroll', requestUpdate, { passive: true });
+          window.addEventListener('resize', requestUpdate);
+          window.addEventListener('load', requestUpdate);
+          update();
 
-    // Auto-cycle with random delay between 5s and 15s, independent per gallery
-    function scheduleNext() {
-        var delay = 5000 + Math.random() * 10000;
-        setTimeout(function() {
-            cycleGallery(gallery);
-            scheduleNext();
-        }, delay);
-    }
-    scheduleNext();
-});
+          if ('IntersectionObserver' in window) {
+            var io = new IntersectionObserver(function (entries) {
+              entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('is-in');
+                io.unobserve(entry.target);
+              });
+            }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
 
-</script>
+            sections.forEach(function (section) { io.observe(section); });
+          } else {
+            sections.forEach(function (section) { section.classList.add('is-in'); });
+          }
+        }
 
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', init);
+        } else {
+          init();
+        }
+      })();
+    </script>
+  </body>
 </html>
